@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>ريحانتي 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial;
+  text-align:center;
+  color:white;
+  overflow:hidden;
+  background: linear-gradient(135deg,#ff4da6,#a64dff);
+}
+
+/* tulipes */
+body::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:url("https://cdn.pixabay.com/photo/2017/03/02/20/53/tulips-2113579_1280.png");
+  background-size:cover;
+  background-position:center;
+  opacity:0.2;
+  z-index:-1;
+}
+
+h1{
+  font-size:38px;
+  text-shadow:2px 2px 6px black;
+}
+
+#msg{
+  font-size:22px;
+  margin:20px;
+  min-height:60px;
+  text-shadow:2px 2px 6px black;
+  transition:0.5s;
+}
+
+button{
+  padding:15px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(45deg,#ff66cc,#ff99dd);
+  color:white;
+  cursor:pointer;
+  margin:8px;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.15);
+}
+
+/* قلوب */
+.heart{
+  position:absolute;
+  top:-20px;
+  animation: fall linear forwards;
+}
+
+.name{
+  position:absolute;
+  top:-20px;
+  font-size:18px;
+  animation: fall linear forwards;
+  text-shadow:1px 1px 4px black;
+}
+
+@keyframes fall{
+  to{ transform:translateY(110vh); }
+}
+
+iframe{
+  border:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>مرحبا بك يا ريحانتي 🌸💖</h1>
+
+<!-- موسيقى -->
+<iframe src="https://www.youtube.com/embed/DJj_aUbwJgw?autoplay=1&loop=1&playlist=DJj_aUbwJgw"></iframe>
+
+<button id="btn1">اضغطي لكي تتفاجئي 🎁</button>
+<div id="msg"></div>
+<button id="btn2" style="display:none;">مفاجأة أكبر 💝</button>
+<button id="btn3" style="display:none;">هل تسامحيني؟ 💍</button>
+
+<div id="answers" style="display:none;">
+  <button onclick="yes()">نعم 💖</button>
+  <button onclick="yes()">نعم نعم 😍</button>
+</div>
+
+<script>
+// ===== الجمل =====
+const first = [
+"🌹 ريحانتي أنت أجمل فتاة عرفتها في حياتي",
+"💌 سامحيني على أي لحظة زعلتك فيها",
+"❤️ إن شاء الله يكون بيننا غير الخير وتكون علاقتنا طويلة",
+"🌸 صنعت لك هذا الموقع خصيصا لكي أعتذر منك"
+];
+
+const second = [
+"💖 أنت أكثر إنسانة حنونة عرفتها في حياتي",
+"💕 تحبين الخير للجميع وكل الناس تحبك خاصة أنا"
+];
+
+const finalText = "👑 قبل ما نختم… عندي طلب صغير 💖";
+
+// ===== العناصر =====
+const msg = document.getElementById("msg");
+const btn1 = document.getElementById("btn1");
+const btn2 = document.getElementById("btn2");
+const btn3 = document.getElementById("btn3");
+const answers = document.getElementById("answers");
+
+// ===== تشغيل الجمل =====
+function play(messages, callback){
+let i=0;
+msg.innerHTML=messages[0];
+i=1;
+
+let interval=setInterval(()=>{
+if(i>=messages.length){
+clearInterval(interval);
+if(callback) callback();
+}else{
+msg.innerHTML=messages[i];
+i++;
+}
+},5000);
+}
+
+btn1.onclick=()=>{
+btn1.style.display="none";
+play(first, ()=> btn2.style.display="inline-block");
+}
+
+btn2.onclick=()=>{
+btn2.style.display="none";
+play(second, ()=>{
+msg.innerHTML=finalText;
+btn3.style.display="inline-block";
+});
+}
+
+btn3.onclick=()=>{
+btn3.style.display="none";
+answers.style.display="block";
+msg.innerHTML="💍 هل تسامحيني يا ريحانتي؟";
+}
+
+// ===== عند الضغط نعم =====
+function yes(){
+  answers.style.display="none";
+  msg.innerHTML="💞 ريحانة & ياسين إلى الأبد 💞";
+  msg.style.fontSize="32px";
+
+  // انفجار قلوب
+  for(let i=0;i<60;i++){
+    setTimeout(()=>{
+      const h=document.createElement("div");
+      h.innerText="💖";
+      h.style.position="absolute";
+      h.style.left=Math.random()*100+"vw";
+      h.style.top=Math.random()*100+"vh";
+      h.style.fontSize=(20+Math.random()*30)+"px";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),3000);
+    },i*80);
+  }
+}
+
+// ===== قلوب طايرة دائما =====
+function heart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+}
+setInterval(heart,500);
+
+// ===== اسمها =====
+function nameFall(){
+  const n=document.createElement("div");
+  n.className="name";
+  n.innerText="ريحانة 🌸";
+  n.style.left=Math.random()*100+"vw";
+  n.style.animationDuration=(6+Math.random()*4)+"s";
+  document.body.appendChild(n);
+  setTimeout(()=>n.remove(),10000);
+}
+setInterval(nameFall,900);
+
+</script>
+
+</body>
+</html>
